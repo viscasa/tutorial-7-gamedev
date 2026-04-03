@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dux70gsmw7ob"]
+
+[ext_resource type="PackedScene" uid="uid://1t40vyww6uc5" path="res://scenes/lever.tscn" id="1_5lqpt"]
+[ext_resource type="Script" uid="uid://c6mlm5qtkqdhr" path="res://scripts/world_1.gd" id="1_world"]
+[ext_resource type="PackedScene" uid="uid://bvyw5q3r7q3tq" path="res://scenes/lava.tscn" id="3_4eyuj"]
+[ext_resource type="Script" uid="uid://bd4l58eaqmjkd" path="res://scripts/next_level.gd" id="4_cmxnd"]
+[ext_resource type="PackedScene" uid="uid://cem554ep4fcep" path="res://scenes/coin.tscn" id="5_kwwa1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4eyuj"]
+size = Vector3(2.3740234, 2.8205566, 1.3056641)
+
+[node name="World 1" type="Node3D" unique_id=1707314651]
+script = ExtResource("1_world")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=556775929]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=213903108]
+use_collision = true
+flip_faces = true
+size = Vector3(6, 5.225586, 27.293945)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=693472156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3112435, 14.1118965)
+use_collision = true
+flip_faces = true
+size = Vector3(1.9804688, 2.5961914, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1917032401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.579, 0)
+use_collision = true
+flip_faces = true
+size = Vector3(6, 5.225586, 19.067749)
+
+[node name="Platform1" type="CSGBox3D" parent="." unique_id=1668929242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.778, -5.183)
+use_collision = true
+size = Vector3(3.1884766, 1, 1)
+
+[node name="Platform2" type="CSGBox3D" parent="." unique_id=250708975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.778, -0.115)
+use_collision = true
+size = Vector3(3.1884766, 1, 1)
+
+[node name="Platform3" type="CSGBox3D" parent="." unique_id=1214133982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.777504, 4.9654284)
+use_collision = true
+size = Vector3(3.1884766, 1, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1241148239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7466047, 0)
+light_energy = 0.753
+omni_range = 50.0
+
+[node name="Lever" parent="." unique_id=875515935 instance=ExtResource("1_5lqpt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.1900706, -2.1116014, -11.752931)
+
+[node name="Lava" parent="." unique_id=1455456519 instance=ExtResource("3_4eyuj")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, -4.341239, 0)
+
+[node name="Spawn" type="Node3D" parent="." unique_id=311570599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2293372, -12.322773)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1940950087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.141672)
+script = ExtResource("4_cmxnd")
+sceneName = "level_2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2089613394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.252651, 0)
+shape = SubResource("BoxShape3D_4eyuj")
+
+[node name="Coin" parent="." unique_id=1090342478 instance=ExtResource("5_kwwa1")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0, -2.031433, -0.115)
+
+[node name="Coin2" parent="." unique_id=669014867 instance=ExtResource("5_kwwa1")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0, -2.03, -5.183)
+
+[node name="Coin3" parent="." unique_id=384500001 instance=ExtResource("5_kwwa1")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0, -2.03, 4.965)
+
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]

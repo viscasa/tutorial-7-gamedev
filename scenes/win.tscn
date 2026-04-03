@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c3bdchvcvmg3f"]
+
+[ext_resource type="Texture2D" uid="uid://cxkmwk6kovf3" path="res://assets/Keanu.png" id="1_r4oei"]
+
+[node name="Node2D" type="Node2D" unique_id=592625705]
+
+[node name="Keanu" type="Sprite2D" parent="." unique_id=1565288039]
+position = Vector2(576, 325)
+scale = Vector2(1.1628721, 1.1628722)
+texture = ExtResource("1_r4oei")

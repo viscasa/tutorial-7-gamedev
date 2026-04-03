@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://1t40vyww6uc5"]
+
+[ext_resource type="Script" uid="uid://caw4pqr1hnqy8" path="res://scripts/lever.gd" id="1_4kwec"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_neyqp"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4kwec"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kwec"]
+size = Vector3(1, 0.6993408, 0.4033203)
+
+[node name="Lever" type="StaticBody3D" unique_id=875515935]
+collision_layer = 3
+script = ExtResource("1_4kwec")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=276670464]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=481496891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43066406, 0)
+size = Vector3(1, 0.13867188, 0.390625)
+material = SubResource("StandardMaterial3D_neyqp")
+
+[node name="Node3D" type="Node3D" parent="CSGCombiner3D" unique_id=1695117363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47765344, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D/Node3D" unique_id=1489556588]
+transform = Transform3D(0.7539419, -0.6569412, 0, 0.6569412, 0.7539419, 0, 0, 0, 1, 0.3370272, 0.31905675, 0)
+size = Vector3(0.81311035, 0.13867188, 0.13671875)
+material = SubResource("StandardMaterial3D_neyqp")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D/Node3D" unique_id=1508989704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5999962, 0.5726379, 0)
+radius = 0.17342472
+material = SubResource("StandardMaterial3D_4kwec")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1367896283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15032959, 0)
+shape = SubResource("BoxShape3D_4kwec")
